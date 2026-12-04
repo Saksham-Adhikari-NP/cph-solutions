@@ -1,19 +1,25 @@
-int main() {
-    ll n , Budget ; 
-    cin >> n >> budget ; 
-    vector<int> array(n+1) ; 
-    for(int i = 1 ; i<n+1 ; i++) cin >> array[i] ; 
-    int ans = 0; 
-    int sum = 0 , st_idx = 1,, end_idx ; 
-    // contigious meaning like non broken segments of the code 
-    for(int i = 1 ; i<n+1; i++) {
-        end_idx = i ; 
-        sum += array[i] ; 
-        while(sum> budget) {
-            sum -= array[st_idx] ;
-            st_idx = min(i , st_idx+1) ; 
+#include<bits/stdc++.h>
+using namespace std;
 
-        }
-        ans = max(ans,end_idx-st_idx) 
+int main() {
+
+
+    auto mergesort = [&]( auto &&self, const vector<int> &arr , int low , int high ) -> void {
+        if(low>=high) {return ; } 
+        int  mid = low + ((high-low)>>1) ; 
+
+        self(self,arr,low,mid) ;
+        self(self,arr,mid+1,high) ; 
+
+        merge(self,arr,low ,mid , high) ; 
+        
+    };
+
+    vector<int> arr = {5,4,3,2,1,2,3,4,5,6,7,8} ;
+    mergesort(mergesort,arr,0,arr.size()-1) ; 
+    int  n = arr.size()  ; 
+    for(int i=0; i<n; i++){ cout << arr[i] << " \n"[i==n-1];
+        
     }
+    return 0;
 }
