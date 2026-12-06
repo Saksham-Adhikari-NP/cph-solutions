@@ -3,20 +3,23 @@ using namespace std;
 using ll = long long;
 ll w, h, n;
 
-bool ok(ll s) {
-    return (s / w) * (s / h) >= n;
-}
 
 int main() {
     cin >> w >> h >> n;
 
-    ll upper_bound = 1;
-    while (!ok(upper_bound)) upper_bound *= 2;
 
-    ll x = -1;
-    for (ll b = upper_bound; b >= 1; b /= 2) {
-        while (!ok(x + b)) x += b;
+    ll hi = 1e18 , lo = 1 ; 
+
+    auto ok = [&](int k) {
+        return (h>0 && (w>= ((n+h-1)/h)) ) ; 
+    }; 
+
+    while(hi>lo) {
+        ll mid = lo + (hi-lo)/2 ; 
+
+        ll ch = mid / w , cv = mid/h ;  
+        if(ch && cv>= (n+ch-1)/ch) hi = mid ;
+        else lo = mid+1 ; 
     }
-
-    cout << x + 1;
+    cout <<hi ; 
 }
