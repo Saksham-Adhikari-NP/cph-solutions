@@ -58,8 +58,34 @@ using pii = pair<int, int>;
 void solve () 
 {
     // solve here
-    
-    
+    auto clean = [&] (string& s) -> string{
+        string res = "" ; 
+        for(char c : s) {
+            if(isalpha(c)) {
+                res += tolower(c) ; 
+            }
+        }
+        return res ; 
+    }; 
+
+    vector<string> st(3)  ; 
+    for(int i = 0 ; i<3 ; i++)     {
+        cin >> st[i] ; 
+        st[i] = clean(st[i]) ; 
+    }
+    sort(all(st)) ;
+
+    set<string> valid ; 
+
+    do{ 
+        valid.insert(st[0]+ st[1] + st[2]) ; 
+    }while(next_permutation(st.begin(),st.end()) ); 
+
+    int n ; cin >> n ; 
+    while(n--) {
+        string query ; cin >> query ; 
+        cout << ((valid.count(clean(query)))? "ACC" : "WA" ) << endl; 
+    }
 
 }
 
@@ -70,9 +96,7 @@ int32_t main() {
 
     // init_fact(); // Uncomment if nCr needed
 
-    int t;
-    cin >> t;
-    while (t--) {
+    {
         solve() ; 
     }
 
